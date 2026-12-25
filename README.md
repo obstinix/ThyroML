@@ -2,6 +2,8 @@
 
 ThyroML is an experimental machine-learning research project. It classifies archived thyroid laboratory records into three **derived** classes: **Hyperthyroid**, **Euthyroid-sick** and **Euthyroid**. The project is built to be reproducible and leakage-aware. One notebook, [`ThyroML.ipynb`](ThyroML.ipynb), runs top to bottom in a fresh kernel, and every number in this README is copied from its executed output or from the CSV files it writes to [`artifacts/`](artifacts).
 
+[Open the results page](https://thyroml.vercel.app)
+
 > **ThyroML is not a medical diagnostic device.** It has not been clinically validated, and it must not be used to diagnose, treat or triage anyone. See [Responsible use](#responsible-use).
 
 ## Contents
