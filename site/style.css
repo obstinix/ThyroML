@@ -1,0 +1,295 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --ground: #f3eaf1;
+  --sheet: #fdfbfd;
+  --ink: #2c1736;
+  --soft: #665070;
+  --rule: #d9c8d8;
+  --euthyroid: #2a78d6;
+  --sick: #eb6834;
+  --hyper: #1baf7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 1.125rem/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--euthyroid);
+  outline-offset: 3px;
+}
+
+.notice {
+  padding: 0.8rem 1.5rem;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+}
+
+main,
+footer {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+header {
+  padding: 3.5rem 0 1rem;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 8vw, 4.5rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  max-width: 34ch;
+  margin: 1rem 0;
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  line-height: 1.35;
+}
+
+section {
+  padding: 2.5rem 0;
+}
+
+section + section {
+  border-top: 1px solid var(--rule);
+}
+
+h2 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.intro {
+  max-width: 68ch;
+  margin: 0.6rem 0 1.5rem;
+}
+
+.group {
+  margin-top: 1.4rem;
+}
+
+.group h3 {
+  font-size: 1.125rem;
+}
+
+.group p {
+  color: var(--soft);
+}
+
+.squares {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.4rem;
+}
+
+.class-0 {
+  fill: var(--euthyroid);
+}
+
+.class-1 {
+  fill: var(--sick);
+}
+
+.class-2 {
+  fill: var(--hyper);
+}
+
+/* Records the model got right are pale, so the mistakes stand out in the colour of the wrong answer. */
+.squares .right {
+  opacity: 0.32;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--sheet);
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:first-child {
+  text-align: left;
+}
+
+thead th {
+  color: var(--soft);
+  font-weight: 500;
+}
+
+.caption {
+  padding: 0.5rem 0;
+  color: var(--soft);
+}
+
+.tables {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.entry {
+  display: contents;
+}
+
+.chart .label.chosen {
+  font-weight: 750;
+}
+
+.chart .value {
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  height: 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.track i {
+  position: absolute;
+}
+
+.spread {
+  top: calc(50% - 1px);
+  height: 2px;
+  background: var(--soft);
+}
+
+.dot {
+  top: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--soft);
+}
+
+.chosen .spread,
+.chosen .dot,
+.bar {
+  background: var(--euthyroid);
+}
+
+.bar {
+  top: 0.1rem;
+  bottom: 0;
+  left: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+figure {
+  margin-top: 2rem;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.4rem;
+  color: var(--soft);
+}
+
+#limits ~ ul {
+  max-width: 70ch;
+  margin-top: 0.8rem;
+  padding-left: 1.2rem;
+}
+
+li + li {
+  margin-top: 0.6rem;
+}
+
+footer {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  color: var(--soft);
+}
+
+@media (max-width: 40rem) {
+  .chart {
+    display: block;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 0 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .entry .track {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+
+  thead th {
+    white-space: normal;
+  }
+
+  figure {
+    overflow-x: auto;
+  }
+
+  figure img {
+    width: 52rem;
+    max-width: none;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.55rem;
+  }
+}

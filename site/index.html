@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ThyroML results</title>
+    <meta name="description" content="Results of an experimental model that sorts archived thyroid laboratory records into three classes. Not a medical device." />
+    <meta name="theme-color" content="#2c1736" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <p class="notice"><strong>ThyroML is not a medical device.</strong> It is a research exercise on records from 1984 to 1987 and must not be used for decisions about anyone's health.</p>
+    <main>
+      <header>
+        <h1>ThyroML</h1>
+        <p class="lead">Can a model sort old thyroid laboratory records the way the clinic's own specialists did? Mostly, and it is weakest where records are rarest.</p>
+        <p><a href="https://github.com/obstinix/ThyroML">Notebook, data source and method on GitHub</a></p>
+      </header>
+
+      <section aria-labelledby="records">
+        <h2 id="records">Every test record, by true class</h2>
+        <p id="summary" class="intro"></p>
+        <div id="field"><p class="status" role="status">Loading results…</p></div>
+      </section>
+
+      <section aria-labelledby="scores">
+        <h2 id="scores">Test scores</h2>
+        <p class="intro">Scored once, on records the model had not seen. Accuracy flatters here: always answering “Euthyroid” would already be right for 91.4% of the test records. Macro F1 gives each class equal weight.</p>
+        <div id="metrics"></div>
+      </section>
+
+      <section aria-labelledby="models">
+        <h2 id="models">Models compared</h2>
+        <p class="intro">Macro F1 on the training records, as mean and standard deviation over 15 cross-validation folds. The choice was made here, before the test set was used. The random forest and LightGBM are too close to call, and LightGBM was dropped by a rule fixed in advance.</p>
+        <div id="comparison"></div>
+      </section>
+
+      <section aria-labelledby="inputs">
+        <h2 id="inputs">What the model relies on</h2>
+        <p class="intro">Loss of macro F1 when one input is shuffled across the test records. Three hormone measurements carry nearly everything.</p>
+        <div id="importance"></div>
+        <figure>
+          <img src="hormones_by_class.png" width="1300" height="320" loading="lazy" alt="Box plots of TSH, T3, TT4, T4U and FTI for the three classes on a log scale. T3 is much lower for euthyroid-sick records; T3, TT4 and FTI are higher and TSH is lower for hyperthyroid records." />
+          <figcaption>Hormone values by class. Low T3 separates euthyroid-sick records from the rest.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="limits">
+        <h2 id="limits">How to read this</h2>
+        <ul>
+          <li>The classes were derived for this project from the clinic's comment codes. People assigned those codes while looking at the same hormone values, so a high score means the model reproduces their coding. It does not show that it detects disease.</li>
+          <li>Only 36 hyperthyroid records are in the test set, so its scores are uncertain.</li>
+          <li>The data does not identify patients. Several visits by one person could be on both sides of the split, which would make the scores look better than they are.</li>
+          <li>Everything comes from one Australian institute, and nothing was checked on outside data. Records with hypothyroid or combined conditions were left out.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p>Data: Quinlan, R. (1986). <a href="https://doi.org/10.24432/C5D010">Thyroid Disease</a>, UCI Machine Learning Repository, CC BY 4.0.</p>
+    </footer>
+    <noscript>The charts on this page need JavaScript. The same numbers are in the README on GitHub.</noscript>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

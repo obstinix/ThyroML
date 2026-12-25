@@ -15,6 +15,7 @@ ThyroML is an experimental machine-learning research project. It classifies arch
 - [Models evaluated](#models-evaluated)
 - [Evaluation metrics](#evaluation-metrics)
 - [Final results](#final-results)
+- [Results page](#results-page)
 - [Key visualizations](#key-visualizations)
 - [How to run](#how-to-run)
 - [Dependencies and versions](#dependencies-and-versions)
@@ -344,6 +345,21 @@ TSH, age and sex come out slightly negative (-0.0050, -0.0049, -0.0048). TSH is 
 * *Minority-class precision:* errors are mostly Euthyroid records flagged as a minority class (16 as Euthyroid-sick and 10 as Hyperthyroid), which lowers minority precision.
 * *Interval width:* with only 36 Hyperthyroid test records, the Hyperthyroid recall interval is wide (0.7394-0.9689).
 
+## Results page
+
+[`site/`](site) is a small static page with the main results. It shows each of the 1431 test records as one square, so the mistakes are visible.
+
+![Results page: one square per test record, mistakes in solid colour](assets/screenshots/results-page.png)
+
+`site/build_data.py` collects its numbers from `artifacts/`. CI fails if the page data or the headline table above no longer match those files.
+
+```bash
+python site/build_data.py              # after re-running the notebook
+python -m http.server -d site 8000     # then open http://localhost:8000
+```
+
+[Demo video](https://github.com/obstinix/ThyroML/releases/download/v1.0.0/thyroml-demo.mp4)
+
 ## Key visualizations
 
 All figures are written by the notebook to `artifacts/` (dpi 100).
@@ -417,6 +433,7 @@ Version ranges are in [`requirements.txt`](requirements.txt). The exact versions
 * **Old, single-site data:**
   * all records come from one Australian institute, 1984-1987;
   * assay methods, reference ranges, referral patterns and populations have changed since then, and no external validation was possible.
+* **No patient identifiers:** the source gives each record an id, but does not say which records belong to the same patient. Repeat visits of one person could be in both the training and the test set, which would make the scores optimistic. Grouping only guards against identical inputs.
 * **Small minority classes:** 36 Hyperthyroid and 87 Euthyroid-sick test records, so the minority-class metrics have wide intervals.
 * **Scope reduction:**
   * hypothyroid, binding-protein, replacement-therapy and treatment-related records (1619 single-code records) are out of scope;

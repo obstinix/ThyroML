@@ -1,0 +1,199 @@
+{
+ "records": {
+  "original": 9172,
+  "retained": 7156,
+  "train": 5725,
+  "test": 1431
+ },
+ "finalModel": "Random Forest",
+ "confusion": [
+  [
+   1282,
+   16,
+   10
+  ],
+  [
+   0,
+   87,
+   0
+  ],
+  [
+   4,
+   0,
+   32
+  ]
+ ],
+ "metrics": {
+  "accuracy": [
+   0.979,
+   0.9713,
+   0.986
+  ],
+  "macro_f1": [
+   0.9082,
+   0.8695,
+   0.9402
+  ],
+  "weighted_f1": [
+   0.9798,
+   0.9726,
+   0.9864
+  ],
+  "balanced_accuracy": [
+   0.9563,
+   0.9192,
+   0.9862
+  ],
+  "recall_Hyperthyroid": [
+   0.8889,
+   0.7777,
+   0.9756
+  ],
+  "recall_Euthyroid-sick": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "roc_auc_ovr_macro": [
+   0.9968,
+   0.995,
+   0.9984
+  ]
+ },
+ "perClass": [
+  {
+   "name": "Euthyroid",
+   "precision": 0.9969,
+   "recall": 0.9801,
+   "recallInterval": [
+    0.971,
+    0.987
+   ],
+   "support": 1308
+  },
+  {
+   "name": "Euthyroid-sick",
+   "precision": 0.8447,
+   "recall": 1.0,
+   "recallInterval": [
+    0.9585,
+    1.0
+   ],
+   "support": 87
+  },
+  {
+   "name": "Hyperthyroid",
+   "precision": 0.7619,
+   "recall": 0.8889,
+   "recallInterval": [
+    0.7394,
+    0.9689
+   ],
+   "support": 36
+  }
+ ],
+ "models": [
+  {
+   "name": "Dummy (majority class)",
+   "macroF1": 0.3183,
+   "sd": 0.0001
+  },
+  {
+   "name": "Dummy (stratified random)",
+   "macroF1": 0.3363,
+   "sd": 0.0197
+  },
+  {
+   "name": "Logistic Regression",
+   "macroF1": 0.7258,
+   "sd": 0.0122
+  },
+  {
+   "name": "Random Forest",
+   "macroF1": 0.8863,
+   "sd": 0.0163
+  },
+  {
+   "name": "RBF SVM",
+   "macroF1": 0.819,
+   "sd": 0.0195
+  },
+  {
+   "name": "HistGradientBoosting",
+   "macroF1": 0.876,
+   "sd": 0.0201
+  },
+  {
+   "name": "LightGBM (optional)",
+   "macroF1": 0.8843,
+   "sd": 0.0145
+  }
+ ],
+ "importance": [
+  {
+   "name": "T3",
+   "drop": 0.31,
+   "sd": 0.0139
+  },
+  {
+   "name": "FTI",
+   "drop": 0.0899,
+   "sd": 0.0088
+  },
+  {
+   "name": "TT4",
+   "drop": 0.0638,
+   "sd": 0.0141
+  },
+  {
+   "name": "tumor",
+   "drop": 0.0004,
+   "sd": 0.0011
+  },
+  {
+   "name": "T4U",
+   "drop": 0.0002,
+   "sd": 0.002
+  },
+  {
+   "name": "hypopituitary",
+   "drop": 0.0,
+   "sd": 0.0
+  },
+  {
+   "name": "lithium",
+   "drop": 0.0,
+   "sd": 0.0
+  },
+  {
+   "name": "pregnant",
+   "drop": 0.0,
+   "sd": 0.0
+  },
+  {
+   "name": "goitre",
+   "drop": -0.0002,
+   "sd": 0.0008
+  },
+  {
+   "name": "psych",
+   "drop": -0.0002,
+   "sd": 0.0008
+  },
+  {
+   "name": "sex",
+   "drop": -0.0048,
+   "sd": 0.003
+  },
+  {
+   "name": "age",
+   "drop": -0.0049,
+   "sd": 0.0039
+  },
+  {
+   "name": "TSH",
+   "drop": -0.005,
+   "sd": 0.0065
+  }
+ ]
+}
